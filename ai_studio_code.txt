@@ -1,0 +1,67 @@
+// CORE SYSTEM ARCHITECTURE (Nexus Elite)
+// ---------------------------------------
+
+// 1. App Entry (src/App.tsx)
+// Orchestrates routing and theme application across the intelligence center.
+
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './contexts/AuthContext';
+import { AppLayout } from './components/layout/AppLayout';
+import Home from './pages/Home';
+import Profile from './pages/Profile';
+import Onboarding from './pages/Onboarding';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/onboarding" element={<Onboarding />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}
+
+export default App;
+
+// 2. Authentication & Data Persistence (src/contexts/AuthContext.tsx)
+// Manages node identity and ensures onboarding only happens once.
+
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+
+export const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Check local storage for existing session to prevent duplicate onboarding
+    const storedProfile = localStorage.getItem('nexus_user_profile');
+    if (storedProfile) {
+      setUser(JSON.parse(storedProfile));
+    } else {
+      setUser(mockUser); // Initial state
+    }
+    setLoading(false);
+  }, []);
+
+  const updateProfile = useCallback(async (updates) => {
+    setUser(prev => {
+      const newUser = { ...prev, ...updates };
+      localStorage.setItem('nexus_user_profile', JSON.stringify(newUser));
+      return newUser;
+    });
+  }, []);
+
+  return (
+    <AuthContext.Provider value={{ user, updateProfile, loading }}>
+      {!loading && children}
+    </AuthContext.Provider>
+  );
+};
