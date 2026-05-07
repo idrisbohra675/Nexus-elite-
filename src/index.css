@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-primary: #2C1B18;
+  --color-accent: #D4AF37;
+  --color-paper: #F5EFE6;
+  --color-champagne: #F7E7CE;
+  
+  --radius-xl: 32px;
+  --radius-2xl: 40px;
+
+  --color-background: var(--color-primary);
+  --color-foreground: var(--color-champagne);
+  
+  --color-card: #3D2B27;
+  --color-card-foreground: var(--color-champagne);
+
+  --color-border: rgba(212, 175, 55, 0.2);
+  --color-input: rgba(212, 175, 55, 0.1);
+  --color-ring: var(--color-accent);
+}
+
+@layer base {
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-primary text-champagne font-sans antialiased min-h-full;
+  }
+}
+
+.luxury-card {
+  @apply relative overflow-hidden bg-[#3D2B27] border border-[#D4AF37]/20 rounded-[40px];
+  box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.05), 0 10px 30px rgba(0,0,0,0.3);
+  will-change: transform, opacity;
+}
+
+.luxury-card::before {
+  content: "";
+  @apply absolute inset-0 opacity-[0.03] pointer-events-none;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0l30 30-30 30L0 30z' fill-rule='evenodd' fill='%23D4AF37' fill-opacity='1'/%3E%3C/svg%3E");
+}
+
+.silk-feed {
+  @apply bg-[#F5EFE6] rounded-t-[48px] shadow-[0_-20px_50px_rgba(0,0,0,0.1)];
+  will-change: transform;
+}
+
+.glass-nav {
+  @apply bg-[#2C1B18]/90 backdrop-blur-2xl border-t border-white/5;
+}
+
+.geometric-pattern {
+  @apply absolute inset-0 opacity-[0.05] pointer-events-none;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0L100 50L50 100L0 50Z' fill='none' stroke='%23D4AF37' stroke-width='0.5'/%3E%3C/svg%3E");
+}

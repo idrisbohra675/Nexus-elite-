@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Elite",
+  "description": "A luxury intelligence command center for high-stakes node management and real-time signals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["auth", "database", "subscriptions", "dashboard"]
+}
